@@ -19,6 +19,7 @@ public class LevelEndTrigger : MonoBehaviour
     {
         if (triggered) return;
         if (!other.CompareTag("Player")) return;
+        //once player hits flag congratulate them
 
         triggered = true;
 

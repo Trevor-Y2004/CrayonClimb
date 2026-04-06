@@ -1,19 +1,20 @@
 using UnityEngine;
 
+// Spawns SpikeBall objects at a fixed rate and direction
 public class SpikeBallSpawner : MonoBehaviour
 {
     [Header("SpikeBall Settings")]
-    public GameObject SpikeBallPrefab;
-    public Vector2 shootDirection = Vector2.right;
-    public float spawnRate = 1f;    // balls per second
-    public float startDelay = 0f;   // configurable delay per spawner
+    public GameObject SpikeBallPrefab;      // Prefab to spawn
+    public Vector2 shootDirection = Vector2.right; // Direction each spike will move
+    public float spawnRate = 1f;            // Balls per second
+    public float startDelay = 0f;           // Delay before first spawn
 
-    private float timer = 0f;
-    private bool started = false;
+    private float timer = 0f;               // Tracks time between spawns
+    private bool started = false;           // Ensures spawning begins only after delay
 
     void Start()
     {
-        // Begin spawning after startDelay
+        // Start spawning after startDelay seconds
         if (startDelay > 0f)
             Invoke(nameof(BeginSpawning), startDelay);
         else
@@ -24,7 +25,7 @@ public class SpikeBallSpawner : MonoBehaviour
     {
         started = true;
 
-        // Randomize first spawn slightly to prevent simultaneous-frame collisions
+        // Reset timer to trigger first spawn
         timer = 0f;
     }
 
@@ -32,11 +33,12 @@ public class SpikeBallSpawner : MonoBehaviour
     {
         if (!started) return;
 
+        // Countdown timer for spawning
         timer -= Time.deltaTime;
         if (timer <= 0f)
         {
             SpawnSpikeBall();
-            timer = 1f / spawnRate;
+            timer = 1f / spawnRate; // Reset timer based on spawn rate
         }
     }
 
@@ -48,8 +50,10 @@ public class SpikeBallSpawner : MonoBehaviour
             return;
         }
 
+        // Instantiate the spike ball at spawner position
         GameObject spikeBall = Instantiate(SpikeBallPrefab, transform.position, Quaternion.identity);
 
+        // Initialize the spike's movement direction
         SpikeBall spikeScript = spikeBall.GetComponent<SpikeBall>();
         if (spikeScript != null)
         {
